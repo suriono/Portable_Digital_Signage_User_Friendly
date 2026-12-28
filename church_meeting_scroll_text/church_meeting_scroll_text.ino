@@ -4,9 +4,12 @@
 #include <Adafruit_GFX.h>
 #include <EEPROM.h>
 
+// --------- Access
+#define SSID_NAME      "Church Meeting 1" // Access Point SSID
+
 // --------- Neomatrix ------
 #define NEOPIXEL_PIN    5  // 0=D3 5=D1 12=D6 for NodeMCU
-#define NCOLUMNS        32  // number of pixel columns
+#define NCOLUMNS        64  // number of pixel columns
 #define CHAR_WIDTH      6   // font width
 Adafruit_NeoMatrix matrix = Adafruit_NeoMatrix(NCOLUMNS, 8, NEOPIXEL_PIN,
       NEO_MATRIX_TOP  + NEO_MATRIX_LEFT + NEO_MATRIX_COLUMNS + 
@@ -71,7 +74,7 @@ void setup() {
   WiFi.setOutputPower(0.0);
   WiFi.enableAP(true);
   WiFi.mode(WIFI_AP_STA);
-  if (WiFi.softAP("Church Meeting 1","Meeting01")) {
+  if (WiFi.softAP(SSID_NAME,"Meeting01")) {
     Serial.println("Access Point is ready");
     Serial.print("SSID: "); Serial.println(WiFi.SSID());
   }
@@ -79,14 +82,6 @@ void setup() {
 
   Last_Msg = EEPROM_Last_Message();           // used the last stored msg in the EEPROM
   scroll_message = String(Last_Msg.msg);      // used the last stored msg in the EEPROM
-
-//  WiFi.begin(ssid, password);
-//  Serial.print("Connecting");
-
- // while (WiFi.status() != WL_CONNECTED) {
- //   delay(500);
- //   Serial.print(".");
- // }
 
   Serial.println();
   Serial.print("AP IP: ");
